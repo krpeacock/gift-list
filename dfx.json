@@ -7,9 +7,15 @@
   },
   "defaults": {
     "build": {
-      "args": "",
+      "args": "--enhanced-orthogonal-persistence --package base-0.7.3 .mops/base-0.7.3/src",
       "packtool": "mops sources"
     }
   },
-  "version": 1
+  "version": 1,
+  "networks": {
+    "localtest": {
+      "bind": "127.0.0.1:4950",
+      "type": "ephemeral"
+    }
+  }
 }

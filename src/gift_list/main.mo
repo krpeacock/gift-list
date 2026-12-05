@@ -9,12 +9,12 @@ import Int "mo:base/Int";
 import Iter "mo:base/Iter";
 import Server "mo:server";
 
-actor GiftList {
+persistent actor GiftList {
   type Request = Server.Request;
   type Response = Server.Response;
   type ResponseClass = Server.ResponseClass;
   stable var serializedEntries : Server.SerializedEntries = ([], [], []);
-  var server = Server.Server({ serializedEntries });
+  transient var server = Server.Server({ serializedEntries });
 
   type Status = {
     #bought;
